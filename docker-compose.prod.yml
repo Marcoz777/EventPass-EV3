@@ -35,7 +35,7 @@ services:
       SERVER_PORT: 8082
     depends_on:
       postgres: {condition: service_healthy}
-    expose: ["8082"]
+    ports: ["8082:8082"]
     restart: unless-stopped
 
   orders-service:
@@ -48,7 +48,7 @@ services:
       AWS_REGION: us-east-1
     depends_on:
       postgres: {condition: service_healthy}
-    expose: ["8083"]
+    ports: ["8083:8083"]
     restart: unless-stopped
 
   tickets-service:
@@ -59,7 +59,7 @@ services:
       SERVER_PORT: 8084
     depends_on:
       postgres: {condition: service_healthy}
-    expose: ["8084"]
+    ports: ["8084:8084"]
     restart: unless-stopped
 
   gateway:
