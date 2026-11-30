@@ -71,3 +71,23 @@ jobs:
           docker build -t "$IMAGE:latest" -t "$IMAGE:${{ github.sha }}" "./${{ matrix.service }}"
           docker push "$IMAGE:latest"
           docker push "$IMAGE:${{ github.sha }}"
+  deploy:
+    name: Desplegar en la EC2
+    needs: build-push
+    runs-on: [self-hosted, ec2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login en ECR (rol de la instancia)
+        run: |
+          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 718209220607.dkr.ecr.us-east-1.amazonaws.com
+
+      - name: Desplegar contenedores
+        env:
+          ECR_REGISTRY: 718209220607.dkr.ecr.us-east-1.amazonaws.com
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          docker compose -f docker-compose.prod.yml pull
+          docker compose -f docker-compose.prod.yml up -d
+          docker compose -f docker-compose.prod.yml ps
