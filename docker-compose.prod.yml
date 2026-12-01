@@ -44,7 +44,7 @@ services:
       <<: *appenv
       DB_URL: jdbc:postgresql://postgres:5432/eventpass_orders
       SERVER_PORT: 8083
-      SQS_QUEUE_URL: https://sqs.us-east-1.amazonaws.com/718209220607/ordenes-pendientes
+      SQS_QUEUE_URL: https://sqs.us-east-1.amazonaws.com/725631383660/ordenes-pendientes
       AWS_REGION: us-east-1
     depends_on:
       postgres: {condition: service_healthy}

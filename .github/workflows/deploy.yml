@@ -80,11 +80,11 @@ jobs:
 
       - name: Login en ECR (rol de la instancia)
         run: |
-          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 718209220607.dkr.ecr.us-east-1.amazonaws.com
+          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 725631383660.dkr.ecr.us-east-1.amazonaws.com
 
       - name: Desplegar contenedores
         env:
-          ECR_REGISTRY: 718209220607.dkr.ecr.us-east-1.amazonaws.com
+          ECR_REGISTRY: 725631383660.dkr.ecr.us-east-1.amazonaws.com
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: |
