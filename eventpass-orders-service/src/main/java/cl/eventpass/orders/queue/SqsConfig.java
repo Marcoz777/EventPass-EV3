@@ -13,7 +13,7 @@ public class SqsConfig {
     @Bean
     SqsClient sqsClient() {
         SqsClientBuilder builder = SqsClient.builder()
-                .region(Region.of(System.getenv().getOrDefault("AWS_REGION", "us-east-1")));
+                .region(Region.of(System.getenv().getOrDefault("AWS_REGION", "us-east-2")));
 
         String endpoint = System.getenv("SQS_ENDPOINT");
         if (endpoint != null && !endpoint.isBlank()) {
